@@ -6,7 +6,7 @@
 
 - GitHub: [@fawad526](https://github.com/fawad526)
 - LinkedIn: [Fawad Iqbal](https://www.linkedin.com/in/fawad526)
-- Portfolio: [https://portfoliofad.vercel.app/](https://portfoliofad.vercel.app/)
+- Portfolio: [https://portfolio-fawad.vercel.app/](https://portfolio-fawad.vercel.app/)
 - Email: fawadiqbal274@gmail.com
 
 ## About
