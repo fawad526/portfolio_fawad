@@ -10,7 +10,19 @@ const CONTACT_EMAIL = 'fawadiqbal274@gmail.com';
 const MAP_EMBED =
   'https://www.openstreetmap.org/export/embed.html?bbox=72.86%2C33.60%2C73.22%2C33.79&layer=mapnik';
 
-const projects = [
+type Project = {
+  name: string;
+  image: string;
+  url: string;
+  metricLabel: string;
+  stat: string;
+  description: string;
+  stack: string[];
+  accent: string;
+  download?: { url: string; label: string; note: string };
+};
+
+const projects: Project[] = [
   {
     name: 'BrokerPromote',
     image: '/sellanyproperty.png',
@@ -54,6 +66,22 @@ const projects = [
       'Revamped and officially launched MERN-stack platform connecting researchers and students with faculty, employers and jobseekers — advanced filtering, tailored matchmaking, deployed on AWS.',
     stack: ['MongoDB', 'Express', 'React', 'Node.js', 'AWS'],
     accent: 'cyan',
+  },
+  {
+    name: 'Restaurant POS',
+    image: '/restaurant-pos.jpg',
+    url: 'https://github.com/fawad526/restaurant-pos',
+    metricLabel: 'Windows desktop app',
+    stat: 'Demo',
+    description:
+      'Offline point of sale for restaurants — dine-in, takeaway and delivery orders, kitchen tickets, combo deals, split payments, cash drawer shifts and sales reports, with an English and Urdu menu.',
+    stack: ['Electron', 'React', 'TypeScript', 'SQLite', 'Drizzle'],
+    accent: 'violet',
+    download: {
+      url: 'https://github.com/fawad526/restaurant-pos/releases/latest/download/Restaurant-POS-Setup.exe',
+      label: 'Download for Windows',
+      note: '64-bit · 117 MB. The installer is unsigned, so Windows may show a warning: choose More info, then Run anyway.',
+    },
   },
 ];
 
@@ -670,33 +698,59 @@ export default function Home() {
             compliance systems.
           </p>
           <div className={styles['project-grid']}>
-            {projects.map((p, i) => (
-              <a
-                key={p.name}
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${styles.project} ${styles[`accent-${p.accent}`]}`}
-                style={{ transitionDelay: `${i * 60}ms` }}
-              >
-                <div className={styles['project-top']}>
-                  <span className={styles['project-metric']}>{p.metricLabel}</span>
-                  <span className={styles['project-stat']}>{p.stat}</span>
-                </div>
-                <div className={styles['project-media']}>
-                  <img src={p.image} alt={p.name} loading="lazy" />
-                </div>
-                <div className={styles['project-info']}>
-                  <h3>{p.name}</h3>
-                  <p>{p.description}</p>
-                  <div className={styles['project-tags']}>
-                    {p.stack.map((t) => (
-                      <span key={t}>{t}</span>
-                    ))}
+            {projects.map((p, i) => {
+              const className = `${styles.project} ${styles[`accent-${p.accent}`]}`;
+              const style = { transitionDelay: `${i * 60}ms` };
+              const content = (
+                <>
+                  <div className={styles['project-top']}>
+                    <span className={styles['project-metric']}>{p.metricLabel}</span>
+                    <span className={styles['project-stat']}>{p.stat}</span>
+                  </div>
+                  <div className={styles['project-media']}>
+                    <img src={p.image} alt={p.name} loading="lazy" />
+                  </div>
+                  <div className={styles['project-info']}>
+                    <h3>{p.name}</h3>
+                    <p>{p.description}</p>
+                    <div className={styles['project-tags']}>
+                      {p.stack.map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              );
+
+              // Links cannot be nested, so a card with a download holds two of them.
+              return p.download ? (
+                <div key={p.name} className={className} style={style}>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles['project-link']}
+                  >
+                    {content}
+                  </a>
+                  <div className={styles['project-download']}>
+                    <a href={p.download.url}>{p.download.label}</a>
+                    <p>{p.download.note}</p>
                   </div>
                 </div>
-              </a>
-            ))}
+              ) : (
+                <a
+                  key={p.name}
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={className}
+                  style={style}
+                >
+                  {content}
+                </a>
+              );
+            })}
           </div>
           <a
             href="https://github.com/fawad526"

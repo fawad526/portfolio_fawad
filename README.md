@@ -27,6 +27,9 @@ Healthcare platform empowering people with disabilities using advanced analytics
 ### Kareer Konnect (MERN Job Portal)
 MERN-based job portal connecting employers, jobseekers, students, and researchers with advanced filtering, profile customization, and matching algorithms. Built as an FYP with 10Pearls Accelerator.
 
+### Restaurant POS (Windows desktop app)
+Offline point of sale for restaurants built with Electron, React, TypeScript, and SQLite, covering orders, kitchen tickets, combo deals, split payments, cash drawer shifts, and sales reports. [Source](https://github.com/fawad526/restaurant-pos) · [Download for Windows](https://github.com/fawad526/restaurant-pos/releases/latest/download/Restaurant-POS-Setup.exe)
+
 ## Skills
 
 **Frontend:** HTML5, CSS3, Bootstrap, JavaScript/TypeScript, React.js, Next.js, Redux
